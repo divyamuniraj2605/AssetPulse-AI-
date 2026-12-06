@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.tmp_storage
+.git
+docs
+backend/storage
+backend/tests
+data/processed
+.env

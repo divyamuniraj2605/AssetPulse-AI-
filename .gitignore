@@ -1,0 +1,21 @@
+# secrets
+.env
+*.pem
+*.key
+credentials*
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+backend/storage/
+backend/tests/.tmp_storage/
+# node
+node_modules/
+frontend/dist/
+# generated
+data/processed/
+*.log
+.DS_Store
+# NOTE: backend/app/ml_models/artifacts/*.joblib are committed on purpose (small) so the app runs without retraining.

@@ -1,0 +1,17 @@
+# Overlay for EC2: ships container logs to CloudWatch Logs (the instance role needs logs:* on the log group).
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml up --build -d
+services:
+  backend:
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:-ap-south-1}
+        awslogs-group: /assetpulse/backend
+        awslogs-stream: backend
+  frontend:
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:-ap-south-1}
+        awslogs-group: /assetpulse/frontend
+        awslogs-stream: nginx

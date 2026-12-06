@@ -1,0 +1,11 @@
+flowchart TD
+  Q["User question"] --> R{"Router<br/>few-shot LLM prompt<br/>or keyword fallback"}
+  R -->|none| X["Polite refusal + suggestions"]
+  R -->|tool + args| V["Validate: tool in allow-list,<br/>args are plain strings"]
+  V --> TL["Predefined read-only tool<br/>queries MongoDB"]
+  TL --> D[("Real records")]
+  D --> G{"LLM key set?"}
+  G -->|yes| A1["Role + context prompt<br/>answer ONLY from DATA"]
+  G -->|no or error| A2["Deterministic template<br/>from the same records"]
+  A1 --> O["Answer + source tool + data table + disclaimer"]
+  A2 --> O

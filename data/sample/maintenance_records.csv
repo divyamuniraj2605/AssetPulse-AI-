@@ -1,0 +1,48 @@
+maintenance_id,asset_id,issue,fault_category,priority,status,assigned_technician,scheduled_date,completion_date,action_taken,cost,downtime_hours
+MNT-0001,AST-001,Rotor imbalance causing vibration,Imbalance,medium,completed,tech2@assetpulse.local,2026-06-27,2026-06-30,Inspected and resolved: imbalance,860,11.3
+MNT-0002,AST-001,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,low,completed,tech2@assetpulse.local,2026-05-15,2026-05-18,Inspected and resolved: bearing wear,3880,14.7
+MNT-0003,AST-001,Minor leakage detected at the seal,Seal leak,medium,completed,tech2@assetpulse.local,2026-06-21,2026-06-24,Inspected and resolved: seal leak,1960,9.7
+MNT-0004,AST-002,Minor leakage detected at the seal,Seal leak,medium,completed,tech2@assetpulse.local,2026-10-05,2026-10-07,Inspected and resolved: seal leak,3450,12.3
+MNT-0005,AST-002,Lubricant level low / lubricant degraded,Lubrication,medium,completed,tech1@assetpulse.local,2026-01-16,2026-01-18,Inspected and resolved: lubrication,2760,6.5
+MNT-0006,AST-003,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,low,completed,tech2@assetpulse.local,2026-07-28,2026-07-28,Inspected and resolved: bearing wear,3450,17.0
+MNT-0007,AST-003,Shaft or coupling misalignment suspected,Misalignment,medium,completed,tech1@assetpulse.local,2026-01-12,2026-01-15,Inspected and resolved: misalignment,7020,4.3
+MNT-0008,AST-003,Rotor imbalance causing vibration,Imbalance,low,completed,tech2@assetpulse.local,2026-09-03,2026-09-04,Inspected and resolved: imbalance,1550,3.0
+MNT-0009,AST-004,Rotor imbalance causing vibration,Imbalance,medium,completed,tech1@assetpulse.local,2026-05-19,2026-05-22,Inspected and resolved: imbalance,2480,15.7
+MNT-0010,AST-004,Shaft or coupling misalignment suspected,Misalignment,medium,completed,tech1@assetpulse.local,2026-04-08,2026-04-11,Inspected and resolved: misalignment,6920,10.5
+MNT-0011,AST-005,Minor leakage detected at the seal,Seal leak,high,completed,tech1@assetpulse.local,2026-09-29,2026-10-01,Inspected and resolved: seal leak,1800,14.5
+MNT-0012,AST-005,Lubricant level low / lubricant degraded,Lubrication,high,completed,tech2@assetpulse.local,2026-03-13,2026-03-13,Inspected and resolved: lubrication,6320,16.1
+MNT-0013,AST-005,Motor current fluctuations observed,Electrical,medium,completed,tech2@assetpulse.local,2026-04-07,2026-04-10,Inspected and resolved: electrical,1040,1.4
+MNT-0014,AST-005,Shaft or coupling misalignment suspected,Misalignment,medium,completed,tech2@assetpulse.local,2026-10-03,2026-10-04,Inspected and resolved: misalignment,4380,3.1
+MNT-0015,AST-006,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,medium,completed,tech1@assetpulse.local,2026-07-30,2026-08-02,Inspected and resolved: bearing wear,7000,6.5
+MNT-0016,AST-006,Minor leakage detected at the seal,Seal leak,low,completed,tech2@assetpulse.local,2026-04-24,2026-04-26,Inspected and resolved: seal leak,4660,13.2
+MNT-0017,AST-007,Operating temperature rising above the usual range,Overheating,medium,completed,tech1@assetpulse.local,2026-01-05,2026-01-07,Inspected and resolved: overheating,7410,7.1
+MNT-0018,AST-007,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,low,completed,tech1@assetpulse.local,2026-09-30,2026-10-02,Inspected and resolved: bearing wear,2340,16.5
+MNT-0019,AST-007,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,medium,completed,tech1@assetpulse.local,2026-07-28,2026-07-28,Inspected and resolved: bearing wear,8880,15.2
+MNT-0020,AST-008,Lubricant level low / lubricant degraded,Lubrication,low,completed,tech2@assetpulse.local,2026-05-17,2026-05-17,Inspected and resolved: lubrication,3560,9.3
+MNT-0021,AST-008,Rotor imbalance causing vibration,Imbalance,medium,completed,tech2@assetpulse.local,2026-05-27,2026-05-29,Inspected and resolved: imbalance,3220,6.6
+MNT-0022,AST-009,Motor current fluctuations observed,Electrical,high,completed,tech2@assetpulse.local,2026-08-15,2026-08-17,Inspected and resolved: electrical,8550,14.6
+MNT-0023,AST-009,Rotor imbalance causing vibration,Imbalance,high,completed,tech2@assetpulse.local,2026-09-21,2026-09-24,Inspected and resolved: imbalance,6030,13.0
+MNT-0024,AST-010,Lubricant level low / lubricant degraded,Lubrication,medium,completed,tech2@assetpulse.local,2026-06-19,2026-06-22,Inspected and resolved: lubrication,8100,4.6
+MNT-0025,AST-010,Shaft or coupling misalignment suspected,Misalignment,high,completed,tech1@assetpulse.local,2026-04-25,2026-04-27,Inspected and resolved: misalignment,7250,14.0
+MNT-0026,AST-011,Shaft or coupling misalignment suspected,Misalignment,high,completed,tech1@assetpulse.local,2026-05-16,2026-05-17,Inspected and resolved: misalignment,7040,5.2
+MNT-0027,AST-011,Lubricant level low / lubricant degraded,Lubrication,low,completed,tech1@assetpulse.local,2026-07-06,2026-07-09,Inspected and resolved: lubrication,1870,9.0
+MNT-0028,AST-011,Lubricant level low / lubricant degraded,Lubrication,high,completed,tech2@assetpulse.local,2026-05-22,2026-05-24,Inspected and resolved: lubrication,5320,4.4
+MNT-0029,AST-011,Operating temperature rising above the usual range,Overheating,medium,completed,tech1@assetpulse.local,2026-04-23,2026-04-24,Inspected and resolved: overheating,7470,2.6
+MNT-0030,AST-012,Operating temperature rising above the usual range,Overheating,low,completed,tech2@assetpulse.local,2026-08-29,2026-08-29,Inspected and resolved: overheating,950,9.8
+MNT-0031,AST-012,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,low,completed,tech2@assetpulse.local,2026-09-28,2026-09-29,Inspected and resolved: bearing wear,2860,11.4
+MNT-0032,AST-012,Operating temperature rising above the usual range,Overheating,medium,completed,tech1@assetpulse.local,2026-06-18,2026-06-19,Inspected and resolved: overheating,6560,16.3
+MNT-0033,AST-013,Operating temperature rising above the usual range,Overheating,low,completed,tech1@assetpulse.local,2026-10-15,2026-10-15,Inspected and resolved: overheating,5160,2.5
+MNT-0034,AST-013,Shaft or coupling misalignment suspected,Misalignment,low,completed,tech1@assetpulse.local,2026-04-13,2026-04-16,Inspected and resolved: misalignment,410,15.5
+MNT-0035,AST-014,Rotor imbalance causing vibration,Imbalance,low,completed,tech2@assetpulse.local,2026-07-01,2026-07-03,Inspected and resolved: imbalance,8910,12.5
+MNT-0036,AST-014,Minor leakage detected at the seal,Seal leak,medium,completed,tech1@assetpulse.local,2026-01-16,2026-01-16,Inspected and resolved: seal leak,4790,9.5
+MNT-0037,AST-014,Operating temperature rising above the usual range,Overheating,high,completed,tech1@assetpulse.local,2026-10-10,2026-10-13,Inspected and resolved: overheating,7860,8.2
+MNT-0038,AST-014,Minor leakage detected at the seal,Seal leak,low,completed,tech1@assetpulse.local,2026-07-08,2026-07-11,Inspected and resolved: seal leak,4700,2.1
+MNT-0039,AST-015,Operating temperature rising above the usual range,Overheating,low,completed,tech1@assetpulse.local,2026-02-18,2026-02-19,Inspected and resolved: overheating,8060,15.9
+MNT-0040,AST-015,Minor leakage detected at the seal,Seal leak,high,completed,tech1@assetpulse.local,2026-01-06,2026-01-07,Inspected and resolved: seal leak,7590,17.3
+MNT-0041,AST-015,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,medium,completed,tech1@assetpulse.local,2026-07-16,2026-07-18,Inspected and resolved: bearing wear,700,7.2
+MNT-0042,AST-013,Operating temperature rising above the usual range,Overheating,critical,in_progress,tech2@assetpulse.local,2026-12-03,,,,
+MNT-0043,AST-012,Abnormal vibration and noise reported near the drive end bearing,Bearing wear,high,open,tech2@assetpulse.local,2026-12-08,,,,
+MNT-0044,AST-011,Rotor imbalance causing vibration,Imbalance,high,open,tech1@assetpulse.local,2026-11-28,,,,
+MNT-0045,AST-010,Lubricant level low / lubricant degraded,Lubrication,medium,open,tech1@assetpulse.local,2026-12-12,,,,
+MNT-0046,AST-006,Minor leakage detected at the seal,Seal leak,medium,in_progress,tech1@assetpulse.local,2026-12-02,,,,
+MNT-0047,AST-009,Motor current fluctuations observed,Electrical,medium,open,tech2@assetpulse.local,2026-12-15,,,,

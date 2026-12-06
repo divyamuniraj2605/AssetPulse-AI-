@@ -1,0 +1,312 @@
+{
+  "version": "20261205-042606",
+  "trained_at": "2026-12-05T04:26:06.476762+00:00",
+  "sklearn_version": "1.9.1",
+  "training_seconds": 7.5,
+  "synthetic_data": true,
+  "features": [
+    "temperature",
+    "vibration",
+    "pressure",
+    "rotational_speed",
+    "current",
+    "operating_hours"
+  ],
+  "cluster_features": [
+    "temperature",
+    "vibration",
+    "pressure",
+    "rotational_speed",
+    "current"
+  ],
+  "conditions": [
+    "Healthy",
+    "Warning",
+    "Critical"
+  ],
+  "rul_cap": 120,
+  "thresholds": {
+    "critical_rul_max": 20,
+    "warning_rul_max": 60
+  },
+  "dataset": {
+    "raw_rows": 8302,
+    "clean_rows": 8261,
+    "machines": 40,
+    "etl": {
+      "dataset_type": "training",
+      "rows_in": 8302,
+      "rows_out": 8261,
+      "invalid_rows_dropped": 0,
+      "duplicates_removed": 41,
+      "out_of_range_values": 16,
+      "missing_values_filled": 346,
+      "outliers_flagged": 0,
+      "notes": [],
+      "stages": {
+        "type_conversion": "asset_id->UPPER, timestamp->datetime, sensors->float"
+      }
+    },
+    "class_counts": {
+      "Healthy": 5861,
+      "Warning": 1600,
+      "Critical": 800
+    }
+  },
+  "split": {
+    "method": "GroupShuffleSplit by machine (80/20), random_state=42",
+    "train_machines": 32,
+    "test_machines": 8,
+    "train_rows": 6541,
+    "test_rows": 1720
+  },
+  "regression": {
+    "target": "RUL in days, capped at 120",
+    "models": [
+      {
+        "model": "Linear Regression",
+        "cv_rmse": 14.486,
+        "test": {
+          "MAE": 9.798,
+          "MSE": 177.469,
+          "RMSE": 13.322,
+          "R2": 0.885
+        }
+      },
+      {
+        "model": "Decision Tree Regressor",
+        "cv_rmse": 14.507,
+        "test": {
+          "MAE": 8.776,
+          "MSE": 169.942,
+          "RMSE": 13.036,
+          "R2": 0.8898
+        }
+      },
+      {
+        "model": "Random Forest Regressor",
+        "cv_rmse": 13.389,
+        "test": {
+          "MAE": 7.708,
+          "MSE": 124.936,
+          "RMSE": 11.177,
+          "R2": 0.919
+        }
+      }
+    ],
+    "selected": "Random Forest Regressor",
+    "selection_rule": "lowest 5-fold GroupKFold RMSE on training machines",
+    "baseline_mean_predictor_test": {
+      "MAE": 34.985,
+      "MSE": 1545.779,
+      "RMSE": 39.316,
+      "R2": -0.0019
+    }
+  },
+  "classification": {
+    "target": "Healthy / Warning / Critical (derived from true RUL)",
+    "models": [
+      {
+        "model": "Decision Tree",
+        "cv_f1_macro": 0.7662,
+        "test": {
+          "accuracy": 0.8692,
+          "precision_macro": 0.7714,
+          "recall_macro": 0.7992,
+          "f1_macro": 0.784
+        }
+      },
+      {
+        "model": "KNN",
+        "cv_f1_macro": 0.7504,
+        "test": {
+          "accuracy": 0.8831,
+          "precision_macro": 0.804,
+          "recall_macro": 0.7296,
+          "f1_macro": 0.7511
+        }
+      },
+      {
+        "model": "Logistic Regression",
+        "cv_f1_macro": 0.7976,
+        "test": {
+          "accuracy": 0.8971,
+          "precision_macro": 0.8126,
+          "recall_macro": 0.8237,
+          "f1_macro": 0.8171
+        }
+      },
+      {
+        "model": "Random Forest",
+        "cv_f1_macro": 0.7958,
+        "test": {
+          "accuracy": 0.8919,
+          "precision_macro": 0.8178,
+          "recall_macro": 0.8272,
+          "f1_macro": 0.8193
+        }
+      }
+    ],
+    "selected": "Logistic Regression",
+    "selection_rule": "highest 5-fold GroupKFold macro-F1",
+    "labels": [
+      "Healthy",
+      "Warning",
+      "Critical"
+    ],
+    "confusion_matrix": [
+      [
+        1173,
+        67,
+        0
+      ],
+      [
+        32,
+        252,
+        36
+      ],
+      [
+        0,
+        42,
+        118
+      ]
+    ],
+    "per_class": {
+      "Healthy": {
+        "precision": 0.9734,
+        "recall": 0.946,
+        "f1": 0.9595,
+        "support": 1240
+      },
+      "Warning": {
+        "precision": 0.6981,
+        "recall": 0.7875,
+        "f1": 0.7401,
+        "support": 320
+      },
+      "Critical": {
+        "precision": 0.7662,
+        "recall": 0.7375,
+        "f1": 0.7516,
+        "support": 160
+      }
+    }
+  },
+  "clustering": {
+    "k": 3,
+    "silhouette_by_k": {
+      "2": 0.4506,
+      "3": 0.3104,
+      "4": 0.2753,
+      "5": 0.2769,
+      "6": 0.2605
+    },
+    "silhouette_k3": 0.3104,
+    "clusters": [
+      {
+        "cluster_id": 0,
+        "label": "High stress pattern",
+        "size": 1837,
+        "centroid": {
+          "temperature": 83.98,
+          "vibration": 5.57,
+          "pressure": 73.2,
+          "rotational_speed": 2823.74,
+          "current": 19.67
+        },
+        "condition_mix": {
+          "Healthy": 81,
+          "Warning": 959,
+          "Critical": 797
+        }
+      },
+      {
+        "cluster_id": 1,
+        "label": "Normal operating pattern",
+        "size": 3946,
+        "centroid": {
+          "temperature": 64.99,
+          "vibration": 2.34,
+          "pressure": 82.39,
+          "rotational_speed": 2912.7,
+          "current": 14.82
+        },
+        "condition_mix": {
+          "Healthy": 3946,
+          "Warning": 0,
+          "Critical": 0
+        }
+      },
+      {
+        "cluster_id": 2,
+        "label": "Elevated stress pattern",
+        "size": 2478,
+        "centroid": {
+          "temperature": 73.68,
+          "vibration": 3.79,
+          "pressure": 78.38,
+          "rotational_speed": 2869.74,
+          "current": 17.04
+        },
+        "condition_mix": {
+          "Healthy": 1834,
+          "Warning": 641,
+          "Critical": 3
+        }
+      }
+    ],
+    "note": "K-Means does not name clusters; labels were assigned by ranking centroids on a stress score (high temperature, vibration, current; low pressure, speed) and checked against the condition mix."
+  },
+  "feature_importance": {
+    "regression": {
+      "temperature": 0.0796,
+      "vibration": 0.8169,
+      "pressure": 0.0209,
+      "rotational_speed": 0.0083,
+      "current": 0.0522,
+      "operating_hours": 0.0221
+    },
+    "classification": null
+  },
+  "healthy_baseline": {
+    "temperature": {
+      "median": 67.03,
+      "p05": 59.79,
+      "p95": 77.92
+    },
+    "vibration": {
+      "median": 2.6,
+      "p05": 1.66,
+      "p95": 4.31
+    },
+    "pressure": {
+      "median": 81.19,
+      "p05": 75.02,
+      "p95": 87.55
+    },
+    "rotational_speed": {
+      "median": 2897.84,
+      "p05": 2820.1,
+      "p95": 2976.09
+    },
+    "current": {
+      "median": 15.42,
+      "p05": 13.38,
+      "p95": 17.98
+    }
+  },
+  "cluster_names": {
+    "1": "Normal operating pattern",
+    "2": "Elevated stress pattern",
+    "0": "High stress pattern"
+  },
+  "figures": [
+    "eda_bar_condition_counts.png",
+    "eda_hist_vibration.png",
+    "eda_line_sensor_trend.png",
+    "eda_correlation.png",
+    "eval_confusion_matrix.png",
+    "eval_rul_actual_vs_pred.png",
+    "eval_kmeans_clusters.png"
+  ]
+}

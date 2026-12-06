@@ -1,0 +1,17 @@
+flowchart LR
+  U([User: Admin / Manager / Technician]) -->|HTTPS| N
+  subgraph EC2["AWS EC2 instance - Docker Compose"]
+    N["nginx container<br/>serves React build<br/>proxies /api"] --> B
+    B["FastAPI container<br/>auth - CRUD - ETL - ML - AI"] --> M[("MongoDB container<br/>internal network only")]
+    B --> ML["scikit-learn models<br/>joblib artifacts"]
+  end
+  B -->|boto3| S3[("Amazon S3<br/>uploads - processed - reports")]
+  S3 -->|ObjectCreated uploads/*.csv| L["AWS Lambda<br/>CSV validator"]
+  L -->|verdict JSON| S3
+  B -.->|"HTTPS (optional)"| LLM["LLM API"]
+  B -->|awslogs| CW["CloudWatch<br/>logs - metric filter - alarms"]
+  L --> CW
+  CW --> SNS["SNS e-mail alerts"]
+  SM["Secrets Manager<br/>JWT, DB password, API key"] -.-> EC2
+  IAM["IAM roles<br/>least privilege"] -.-> EC2
+  IAM -.-> L

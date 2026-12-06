@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph E["EXTRACT"]
+    A1["CSV / XLSX upload"] --> X["extract_file()"]
+    A2["MongoDB collection"] --> X2["extract_collection()"]
+  end
+  X --> T1
+  X2 --> T1
+  subgraph T["TRANSFORM (Pandas)"]
+    T1["normalise column names<br/>strip text"] --> T2["type conversion<br/>asset_id UPPER, timestamp, floats"]
+    T2 --> T3["drop rows without key"] --> T4["remove duplicates<br/>asset_id + timestamp"]
+    T4 --> T5["range validation<br/>glitch -> missing"] --> T6["fill missing<br/>interpolate, asset median"]
+    T6 --> T7["flag outliers IQR x3"] --> T8["derive date,<br/>daily aggregates"]
+  end
+  T8 --> L1
+  subgraph L["LOAD"]
+    L1[("MongoDB<br/>readings + daily_aggregates")]
+    L2[("S3 / local<br/>processed CSV + original file")]
+    L3["ETL report -> uploads collection"]
+  end
+  T8 --> L2
+  T8 --> L3
