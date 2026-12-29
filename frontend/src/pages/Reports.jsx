@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import api, { errorMessage } from "../api/client";
+import ReportView from "../components/ReportView";
 import { Alert, Empty, fmtDate, triggerDownload } from "../components/ui";
 
 const TYPES = { monthly_maintenance: "Monthly maintenance summary", asset_health: "Asset health report", downtime_cost: "Downtime & cost report" };
@@ -22,7 +23,7 @@ export default function Reports() {
   }
   async function open(id) { try { const { data } = await api.get(`/api/reports/${id}`); setCur(data); } catch (e) { setErr(errorMessage(e)); } }
   async function download(r) {
-    try { const res = await api.get(`/api/reports/${r.report_id}/download`, { responseType: "blob" }); triggerDownload(res.data, `${r.report_id}.md`); } catch (e) { setErr(errorMessage(e)); }
+    try { const res = await api.get(`/api/reports/${r.report_id}/download?format=pdf`, { responseType: "blob" }); triggerDownload(res.data, `${r.title}.pdf`); } catch (e) { setErr(errorMessage(e)); }
   }
 
   return (
@@ -37,8 +38,8 @@ export default function Reports() {
             <button className="btn" onClick={generate} disabled={busy}>{busy ? "Generating…" : "✦ Generate report"}</button>
           </div>
           {!cur ? <Empty>Choose a report type and click Generate.</Empty> : <>
-            <div className="row" style={{ justifyContent: "space-between", marginBottom: 8 }}><b>{cur.title}</b><button className="btn secondary sm" onClick={() => download(cur)}>Download .md</button></div>
-            <pre className="report-md">{cur.content_md}</pre></>}
+            <div className="row" style={{ justifyContent: "space-between", marginBottom: 8 }}><b>{cur.title}</b><button className="btn secondary sm" onClick={() => download(cur)}>Download PDF</button></div>
+            <ReportView md={cur.content_md} /></>}
         </div>
         <div className="card"><h2>Previous reports</h2>
           {list.length === 0 ? <Empty>None yet.</Empty> : list.map((r) => <div key={r.report_id} className="row" style={{ justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid #eef2f6" }}>

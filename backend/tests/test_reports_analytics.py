@@ -20,6 +20,8 @@ def test_generate_and_download_reports(client, manager, tech):
         assert "Executive summary" in rep["content_md"] and "model estimates" in rep["content_md"]
         d = client.get(f"/api/reports/{rep['report_id']}/download", headers=manager)
         assert d.status_code == 200 and d.headers["content-disposition"].startswith("attachment")
+        p = client.get(f"/api/reports/{rep['report_id']}/download?format=pdf", headers=manager)
+        assert p.status_code == 200 and p.headers["content-type"] == "application/pdf" and p.content.startswith(b"%PDF")
     assert len(client.get("/api/reports", headers=manager).json()) >= 3
 
 
@@ -32,3 +34,9 @@ def test_monthly_report_numbers_match_database(client, manager):
 
 def test_report_month_validation(client, manager):
     assert client.post("/api/reports/generate", headers=manager, json={"report_type": "monthly_maintenance", "month": "2026-13"}).status_code == 422
+
+
+def test_pdf_survives_unusual_text():
+    from app.services.pdf_service import report_pdf
+    md = "# T\n## Executive summary\nA <b> & \u20b9500 \u2265 10 \u2014 \u0939\u093f\n- one\n* two\n\n| A | B |\n|---|---|\n| x | 1 |\n| y |\n\n---\n_note_"
+    assert report_pdf({"title": "T & \u0939", "report_id": "RPT-1", "content_md": md}).startswith(b"%PDF")

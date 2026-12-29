@@ -1,9 +1,11 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from app.database import get_db
 from app.deps import require_roles
 from app.schemas.ai import ReportIn
-from app.services import report_service
+from app.services import pdf_service, report_service
 from app.utils.serialization import clean, clean_many
 
 router = APIRouter(prefix="/api/reports", tags=["Reports"])
@@ -30,9 +32,12 @@ def get_report(report_id: str, user: dict = Depends(require_roles(*ROLES))):
 
 
 @router.get("/{report_id}/download")
-def download(report_id: str, user: dict = Depends(require_roles(*ROLES))):
+def download(report_id: str, format: Literal["md", "pdf"] = "md", user: dict = Depends(require_roles(*ROLES))):
     r = get_db().reports.find_one({"report_id": report_id}, {"_id": 0})
     if not r:
         raise HTTPException(404, "Report not found")
+    if format == "pdf":
+        return Response(pdf_service.report_pdf(r), media_type="application/pdf",
+                        headers={"Content-Disposition": f'attachment; filename="{report_id}.pdf"'})
     return Response(r["content_md"], media_type="text/markdown",
                     headers={"Content-Disposition": f'attachment; filename="{report_id}.md"'})

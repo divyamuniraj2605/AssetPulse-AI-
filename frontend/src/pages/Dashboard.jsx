@@ -27,7 +27,7 @@ export default function Dashboard() {
       <div className="grid g4" style={{ marginBottom: 16 }}>
         <StatCard label="Total assets" value={s.total_assets} sub={`${s.assets_by_status.active || 0} active`} />
         <StatCard label="Critical assets" value={c.Critical} tone={c.Critical ? "crit" : "ok"} sub={`${c.Warning} in Warning`} />
-        <StatCard label="Open maintenance tasks" value={s.open_tasks} sub={`${s.critical_open_tasks} high / critical priority`} />
+        <StatCard label="Open maintenance tasks" value={s.open_tasks} sub={`${s.high_or_critical_open_tasks} high / critical priority`} />
         <StatCard label="Overdue tasks" value={s.overdue_tasks} tone={s.overdue_tasks ? "warn" : "ok"} sub="open tasks past due date" />
       </div>
       <div className="grid g4" style={{ marginBottom: 16 }}>

@@ -34,7 +34,7 @@ def summary(db) -> dict:
         "condition_distribution": {c: cond.get(c, 0) for c in CONDITIONS},
         "open_tasks": len(open_tasks),
         "overdue_tasks": len(overdue),
-        "critical_open_tasks": sum(1 for t in open_tasks if t["priority"] in ("critical", "high")),
+        "high_or_critical_open_tasks": sum(1 for t in open_tasks if t["priority"] in ("critical", "high")),
         "completed_last_30_days": sum(1 for t in completed if t.get("completion_date")
                                       and t["completion_date"] >= today - timedelta(days=30)),
         "total_tasks": len(tasks),
