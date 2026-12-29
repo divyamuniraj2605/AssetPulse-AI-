@@ -46,5 +46,15 @@ MongoDB sits on an internal network and is not published. (Compose is validated 
 ## AWS
 See `docs/09_aws_documentation.md`. Never commit `.env`, keys or credentials. Deployment has not been performed by the author.
 
+## Azure
+One Ubuntu VM running Docker Compose, with automatic HTTPS (Caddy). In Azure Cloud Shell (Bash):
+```bash
+git clone -b divya https://github.com/divyamuniraj2605/AssetPulse-AI-.git && cd AssetPulse-AI-
+bash deploy/azure/deploy.sh
+```
+It finds a region and VM size the subscription allows, creates resource group `rg-assetpulse`, deploys the committed code and prints
+the URL with newly generated passwords. Run it again to publish new commits; data and passwords are kept.
+Files: `deploy/azure/` and `docker-compose.azure.yml`. Delete everything with `az group delete -n rg-assetpulse`.
+
 ## Generative AI
 Set `ANTHROPIC_API_KEY` (and optionally `LLM_MODEL`) for live LLM answers; without it the app uses an offline, data-grounded mode.

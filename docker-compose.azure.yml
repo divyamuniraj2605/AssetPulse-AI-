@@ -1,0 +1,41 @@
+# Overlay for an Azure VM: automatic HTTPS (Caddy), log rotation, no demo passwords on the login page.
+# Used by deploy/azure/setup-vm.sh:
+#   docker compose -f docker-compose.yml -f docker-compose.azure.yml up --build -d
+# Needs SITE_ADDRESS (public host name, or ":80" for plain HTTP) and HTTP_PORT=127.0.0.1:8080 in the env file.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  mongo:
+    logging: *logging
+
+  backend:
+    # One worker: demo data is seeded once, and login lockouts and retrained models stay consistent.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    logging: *logging
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SHOW_DEMO_LOGINS: "false"
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [frontend]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Set SITE_ADDRESS}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/azure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [web]
+    logging: *logging
+
+volumes:
+  caddy_data:                       # certificates; keep this volume to avoid re-issuing them
+  caddy_config:
