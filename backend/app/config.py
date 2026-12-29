@@ -47,7 +47,10 @@ class Settings:
     AWS_REGION = os.getenv("AWS_REGION", "ap-south-1")
 
     # --- Generative AI ------------------------------------------------
-    LLM_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")        # empty = offline grounded templates
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()   # used first when set
+    GEMINI_MODELS = [m.strip() for m in (os.getenv("GEMINI_MODEL") or
+                     "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest").split(",") if m.strip()]
+    LLM_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")        # both keys empty = offline grounded templates
     LLM_MODEL = os.getenv("LLM_MODEL", "claude-sonnet-5-5")
     LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
 

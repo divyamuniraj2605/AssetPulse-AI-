@@ -36,3 +36,18 @@ def test_technician_cannot_update_others_task(client, admin, tech):
 def test_create_task_validation(client, manager):
     assert client.post("/api/maintenance", headers=manager, json={"asset_id": "NOPE-1", "issue": "x" * 5, "scheduled_date": "2026-12-20"}).status_code == 404
     assert client.post("/api/maintenance", headers=manager, json={"asset_id": "AST-001", "issue": "ab", "scheduled_date": "2026-12-20"}).status_code == 422
+
+
+def test_deleting_a_technician_unassigns_open_tasks(client, admin, manager):
+    uid = client.post("/api/users", headers=admin, json={
+        "name": "Temp Tech", "email": "temp@assetpulse.local", "password": "Temp@12345", "role": "technician"}).json()["user_id"]
+    mid = client.post("/api/maintenance", headers=manager, json={
+        "asset_id": "AST-001", "issue": "Unit test: orphan", "assigned_technician": uid, "scheduled_date": "2026-12-20"}).json()["maintenance_id"]
+    assert client.delete(f"/api/users/{uid}", headers=admin).status_code == 200
+    assert client.get(f"/api/maintenance/{mid}", headers=manager).json()["assigned_technician"] is None
+    # a task saved before this fix may still hold the deleted id: editing it must work, a new unknown id must not
+    from app.database import get_db
+    get_db().maintenance.update_one({"maintenance_id": mid}, {"$set": {"assigned_technician": uid}})
+    assert client.put(f"/api/maintenance/{mid}", headers=manager, json={"priority": "low", "assigned_technician": uid}).status_code == 200
+    assert client.put(f"/api/maintenance/{mid}", headers=manager, json={"assigned_technician": "nobody"}).status_code == 422
+    client.delete(f"/api/maintenance/{mid}", headers=manager)

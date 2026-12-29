@@ -4,6 +4,7 @@ import os
 os.environ["MONGO_URI"] = "mongomock://test"
 os.environ["STORAGE_DIR"] = os.path.join(os.path.dirname(__file__), ".tmp_storage")
 os.environ.pop("ANTHROPIC_API_KEY", None)
+os.environ.pop("GEMINI_API_KEY", None)
 os.environ.pop("S3_BUCKET", None)
 
 import pytest  # noqa: E402

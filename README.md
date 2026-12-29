@@ -57,4 +57,5 @@ the URL with newly generated passwords. Run it again to publish new commits; dat
 Files: `deploy/azure/` and `docker-compose.azure.yml`. Delete everything with `az group delete -n rg-assetpulse`.
 
 ## Generative AI
-Set `ANTHROPIC_API_KEY` (and optionally `LLM_MODEL`) for live LLM answers; without it the app uses an offline, data-grounded mode.
+Set `GEMINI_API_KEY` (Google AI Studio) or `ANTHROPIC_API_KEY` for live LLM answers; without a key, or if a call fails, the app uses
+an offline, data-grounded mode. On the Azure VM run `bash deploy/azure/set-gemini-key.sh`: it asks for the key without showing it.

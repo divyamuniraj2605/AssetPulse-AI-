@@ -49,4 +49,6 @@ def delete_user(user_id: str, user: dict = Depends(require_roles("admin"))):
     res = get_db().users.delete_one({"user_id": user_id})
     if not res.deleted_count:
         raise HTTPException(404, "User not found")
+    get_db().maintenance.update_many({"assigned_technician": user_id, "status": {"$in": ["open", "in_progress"]}},
+                                     {"$set": {"assigned_technician": None}})      # back to "Unassigned"
     return {"deleted": user_id}

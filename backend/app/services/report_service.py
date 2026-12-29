@@ -122,7 +122,7 @@ def generate(db, rtype: str, month: str | None, user: dict) -> dict:
     else:
         data, period = _data_downtime(db), "last 12 months"
     narrative = llm.complete(prompts.REPORT_SYSTEM, "STATISTICS (JSON):\n" + json.dumps(data, default=str)[:9000], max_tokens=450)
-    engine = "llm" if narrative else "offline-template"
+    engine = (llm.provider() or "llm") if narrative else "offline-template"
     summary = narrative or _template_summary(rtype, data)
     title = f"{TITLES[rtype]} - {period}"
     doc = {"report_id": new_id("RPT-"), "report_type": rtype, "title": title, "period": period, "engine": engine,

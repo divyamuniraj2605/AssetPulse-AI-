@@ -164,7 +164,7 @@ def chat(db, question: str) -> dict:
         answer = llm.complete(prompts.ANSWER_SYSTEM, f"QUESTION: {question}\n\nDATA (JSON, retrieved from the database "
                               f"by tool '{tool}'):\n{payload}", max_tokens=450)
         if answer:
-            engine = "llm"
+            engine = llm.provider() or "llm"
     if not answer:
         answer = render_offline(result)
     return {"answer": answer, "engine": engine, "tool": tool, "tool_args": result.get("args", {}),
@@ -229,7 +229,7 @@ def recommend(db, asset_id: str, prediction: dict) -> dict:
              "estimated_remaining_life": prediction["rul_display"], "model_confidence": prediction["confidence"],
              "observations": observations, "candidate_suggestions": suggestions, "open_tasks": open_tasks}
     text = llm.complete(prompts.RECOMMEND_SYSTEM, "FACTS:\n" + json.dumps(facts), max_tokens=400)
-    engine = "llm" if text else "offline-template"
+    engine = (llm.provider() or "llm") if text else "offline-template"
     if not text:
         text = "\n".join(f"- {s}" for s in suggestions) + "\n\nThese are suggestions only - a technician must review them and follow the manufacturer's procedures."
     return {"asset_id": asset_id, "asset_name": asset["asset_name"], "condition": cond,

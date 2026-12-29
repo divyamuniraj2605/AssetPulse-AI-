@@ -11,7 +11,8 @@ router = APIRouter(prefix="/api/ai", tags=["Generative AI"])
 
 @router.get("/status")
 def status(user: dict = Depends(get_current_user)):
-    return {"llm_enabled": llm.is_enabled(), "engine": "LLM + grounded tools" if llm.is_enabled() else "offline grounded templates",
+    engines = {"gemini": "Gemini + grounded tools", "anthropic": "Claude + grounded tools"}
+    return {"llm_enabled": llm.is_enabled(), "engine": engines.get(llm.provider(), "offline grounded templates"),
             "suggestions": ai_service.SUGGESTIONS}
 
 

@@ -88,7 +88,8 @@ def update_task(maintenance_id: str, body: MaintenanceUpdate, user: dict = Depen
         forbidden = set(changes) - TECH_FIELDS
         if forbidden:
             raise HTTPException(403, f"Technicians cannot change: {', '.join(sorted(forbidden))}")
-    if changes.get("assigned_technician") and not db.users.find_one({"user_id": changes["assigned_technician"]}):
+    tech = changes.get("assigned_technician")        # unchanged value: the account may have been deleted since
+    if tech and tech != t.get("assigned_technician") and not db.users.find_one({"user_id": changes["assigned_technician"]}):
         raise HTTPException(422, "Assigned technician does not exist")
     for f in ("scheduled_date", "completion_date"):
         if f in changes:
