@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci || npm install
 COPY . .
+ARG VITE_SHOW_DEMO_LOGINS=true
+ENV VITE_SHOW_DEMO_LOGINS=$VITE_SHOW_DEMO_LOGINS
 RUN npm run build
 
 # ---- serve with nginx; /api is proxied to the backend container ----
