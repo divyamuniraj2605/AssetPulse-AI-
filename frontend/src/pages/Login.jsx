@@ -4,7 +4,8 @@ import api, { errorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { Alert } from "../components/ui";
 
-const DEMO = [
+// Build with VITE_SHOW_DEMO_LOGINS=false for a public site: the list (and its passwords) is left out of the bundle.
+const DEMO = import.meta.env.VITE_SHOW_DEMO_LOGINS === "false" ? [] : [
   ["Administrator", "admin@assetpulse.local", "Admin@123"],
   ["Maintenance manager", "manager@assetpulse.local", "Manager@123"],
   ["Technician", "tech1@assetpulse.local", "Tech@1234"],
@@ -60,7 +61,7 @@ export default function Login() {
           <p className="small muted" style={{ textAlign: "center" }}>
             {mode === "login" ? <>No account? <a href="#" onClick={(e) => { e.preventDefault(); setMode("register"); setError(""); }}>Register</a></> : <>Have an account? <a href="#" onClick={(e) => { e.preventDefault(); setMode("login"); setError(""); }}>Sign in</a></>}
           </p>
-          {mode === "login" && (
+          {mode === "login" && DEMO.length > 0 && (
             <div className="demo-box"><b>Demo accounts</b> (click to fill)
               {DEMO.map(([r, e, p]) => <button type="button" key={e} onClick={() => setForm({ ...form, email: e, password: p })}>{r}: {e}</button>)}
             </div>
